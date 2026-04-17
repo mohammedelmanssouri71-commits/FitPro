@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitPro Blog </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Parkinsans:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Macondo&family=Parkinsans:wght@300..800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="icon" href="images/logo.png">
+  <style>
+    body {
+      background: linear-gradient(135deg, #1A1A1A, #333333);
+      min-height: 100vh;
+      padding: 20px 0;
+      color: #FFFFFF;
+      font-family: 'Parkinsans', sans-serif;
+    }
+    :root{
+      --main-color: #FFA447;
+      --secondary-color: #B7E5B4;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 60px 0;
+      background: linear-gradient(135deg, #333333, #1A1A1A);
+      background-image: url(images/bg_blog.jpg);
+      background-position: center;
+      background-size: cover;
+    }
+
+    .header h1 {
+      font-family: 'Lilita One', sans-serif;
+      font-size: 3rem;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, #333333, #1A1A1A);
+      border-radius: 10px;
+      padding: 10px 20px;
+      margin-bottom: 30px;
+    }
+
+    .navbar a {
+      color: #FFFFFF;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    .navbar a:hover {
+      color: #CCCCCC;
+    }
+
+    .blog-post {
+      background: linear-gradient(135deg, #333333, #1A1A1A);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blog-post:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .blog-post h2 {
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.5rem;
+      color: #FFFFFF;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+
+    .blog-post h2 i {
+      margin-right: 10px;
+      font-size: 1.5rem;
+    }
+
+    .blog-post p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+    }
+
+    .blog-post a {
+      color: #CCCCCC;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .blog-post a:hover {
+      text-decoration: underline;
+    }
+
+    .blog-post .meta {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      background: linear-gradient(135deg, #1A1A1A, #333333);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin: 0;
+    }
+
+    .footer a {
+      color: #CCCCCC;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .testimonials-section {
+      background: #FFFFFF; 
+      border-radius: 10px;
+      padding: 30px;
+      margin-top: 40px;
+      color: #333333; 
+    }
+
+    .testimonial {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .testimonial img {
+      width: 100px; 
+      height: 100px;
+      margin-right: 20px;
+      border: 2px solid #CCCCCC; 
+      border-radius: 50%;
+    }
+
+    .testimonial .content {
+      flex: 1; 
+    }
+
+    .testimonial .meta {
+      font-size: 0.9rem;
+      color: #666666; 
+      margin-bottom: 10px;
+    }
+
+    .testimonial p {
+      font-size: 1rem;
+      color: #333333; 
+      line-height: 1.6;
+    }
+
+  
+    details {
+      margin-top: 10px;
+    }
+
+    summary {
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.2rem;
+      color: #FFFFFF;
+      cursor: pointer;
+      outline: none;
+      background: linear-gradient(135deg, #FF6B6B, #FFA500);
+      padding: 10px 20px;
+      border-radius: 5px;
+      display: inline-block;
+      transition: background 0.3s ease;
+    }
+
+    summary:hover {
+      background: linear-gradient(135deg, #FFA500, #FF6B6B);
+    }
+
+    details[open] summary {
+      margin-bottom: 10px;
+    }
+
+    details p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+ 
+    .before-after {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .before-after .image-container {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 20px; 
+    }
+
+    .before-after .image-item {
+      text-align: center; 
+    }
+
+    .before-after .image-item h3 {
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.5rem;
+      color: #000000; 
+      margin-bottom: 10px; 
+    }
+
+    .before-after .image-item img {
+      width: 300px; 
+      height: 300px;
+      border: 2px solid #CCCCCC;
+      border-radius: 10px;
+    }
+    nav-bg{
+    background-color: rgba(0, 0, 0, .7);
+    position: relative;
+    z-index: 2;
+}
+a.nav-link{
+    color: white;
+    position: relative;
+    margin-right: 50px;
+}
+a.nav-link:hover{
+    color: orange;
+}
+a:focus{
+    color: orangered;
+}
+.focus-style:focus{
+    box-shadow: 1px 1px 10px 2px white;
+    border: unset;
+}
+.logo{
+    width: 70px;
+}
+.landing-section > video{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+    height: 100%;
+}
+button.navbar-toggler{
+    box-shadow: unset;
+    border-color: white;
+}
+a.nav-brand{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+.FitPro:hover{
+    color: orangered;
+}
+footer{
+    background-color: #1A1A1A;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+    padding: 50px 0;
+    color: white;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+footer > div:nth-child(3) a{
+    color: var(--main-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid var(--main-color);
+    display: inline-block;
+    font-size: 25px;
+    line-height: 50px;
+    transition: all .5s;
+}
+footer > div:nth-child(3) a:hover{
+    background-color: var(--main-color);
+    color: rgb(255, 254, 254);
+    transform: translateY(-20px);
+}
+.fit{
+    font-family: "Macondo", serif;
+}
+.nav-footer a{
+    text-decoration: none;
+    display: inline-block;
+    margin: 0 20px;
+    color: grey;
+}
+.nav-footer a:hover{
+    color: var(--main-color);
+}
+footer img{
+    width: 70px;
+    height: 70px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <nav class="navbar navbar-expand-lg nav-bg">
+      <div class="container-fluid">
+          <a class="navbar-brand text-light" href="#"><img src="images/logo.png" alt="logo" class="logo"><span class="d-lg-inline d-none FitPro">FitPro</span></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+              <i class="fa-solid fa-bars text-light"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <ul class="navbar-nav ms-auto">
+                  <li class="nav-item">
+                  <a class="nav-link" aria-current="page" href="index.html">Home</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" href="about_us.html">About</a>
+                  </li>                
+                  <li class="nav-item">
+                      <a class="nav-link" aria-disabled="true" href="shop.html">Shop</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" aria-disabled="true" href="blog.html">Blog</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link" aria-disabled="true" href="FeedBacks.html">Contact</a>
+                  </li>
+                  <li class="nav-link"></li>
+              </ul>
+              <a href="Formulaire.html" class="btn btn-warning">Sign In</a>
+          </div>
+      </div>
+  </nav>
+
+    <div class="header">
+      <h1>Fit Blog</h1>
+      <p>Fitness Tips, Workout Insights, and Healthy Living</p>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4">
+        <div class="blog-post">
+          <div class="meta">James | March 29, 2023</div>
+          <h2><i class="fas fa-bed"></i> How to Create the Perfect Sleep Environment</h2>
+          <p>Sleep is crucial for muscle recovery and overall health. Learn how to design a peaceful bedroom that promotes better sleep.</p>
+          <details>
+            <summary>Read Post</summary>
+            <p>Creating the perfect sleep environment involves several key factors: a comfortable mattress, blackout curtains, and a cool room temperature. Additionally, reducing noise and avoiding screens before bed can significantly improve sleep quality. Studies show that a consistent sleep schedule and a calming bedtime routine, such as reading or meditating, can also enhance sleep. Investing in high-quality bedding and ensuring your room is free from clutter can further contribute to a restful night's sleep.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="blog-post">
+          <div class="meta">Sarah | April 15, 2023</div>
+          <h2><i class="fas fa-dumbbell"></i> Top 5 Strength-Building Exercises</h2>
+          <p>Discover the top 5 exercises you can do at home to build strength and endurance, perfect for all fitness levels.</p>
+          <details>
+            <summary>Read Post</summary>
+            <p>The top 5 strength-building exercises include squats, push-ups, deadlifts, pull-ups, and planks. These exercises target multiple muscle groups and can be modified to suit your fitness level. For example, beginners can start with bodyweight squats and gradually add weights as they progress. Push-ups are excellent for upper body strength, while deadlifts focus on the lower back and legs. Pull-ups are great for building back and arm muscles, and planks are perfect for core stability. Incorporating these exercises into your routine 3-4 times a week can lead to significant strength gains.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="blog-post">
+          <div class="meta">Mike | May 1, 2023</div>
+          <h2><i class="fas fa-utensils"></i> Nutrition for Muscle Recovery</h2>
+          <p>Learn about the best foods and supplements to speed up muscle recovery and maximize your gains.</p>
+          <details>
+            <summary>Read Post</summary>
+            <p>Proper nutrition is essential for muscle recovery. Focus on consuming protein-rich foods like chicken, eggs, and beans, along with carbohydrates and healthy fats. Supplements like whey protein and BCAAs can also aid in recovery. Additionally, foods rich in antioxidants, such as berries and leafy greens, can help reduce inflammation and promote healing. Hydration is equally important, as water plays a key role in nutrient transport and muscle function. Aim to eat a balanced meal within 30-60 minutes after your workout to optimize recovery.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="blog-post">
+          <div class="meta">Emily | May 10, 2023</div>
+          <h2><i class="fas fa-fire"></i> How to Stay Motivated</h2>
+          <p>Struggling to stay consistent? Here are 5 proven tips to keep you motivated on your fitness journey.</p>
+          <details>
+            <summary>Read Post</summary>
+            <p>Staying motivated requires setting realistic goals, tracking your progress, and celebrating small wins. Surrounding yourself with a supportive community and varying your workouts can also keep things exciting. For example, try new activities like yoga, swimming, or hiking to break the monotony. Additionally, keeping a workout journal can help you visualize your progress and stay accountable. Remember, motivation comes and goes, but discipline and consistency are key to long-term success.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="col-md-12">
+        <div class="blog-post">
+          <div class="meta">Chris | June 5, 2023</div>
+          <h2><i class="fas fa-spa"></i> The Benefits of Yoga for Athletes</h2>
+          <p>Yoga isn’t just for relaxation—it can improve flexibility, balance, and performance. Here’s how to get started.</p>
+          <details>
+            <summary>Read Post</summary>
+            <p>Yoga offers numerous benefits for athletes, including improved flexibility, balance, and mental focus. Incorporating yoga into your routine can also reduce the risk of injury and enhance recovery. Poses like downward dog, warrior, and child's pose are particularly beneficial for stretching and strengthening muscles. Additionally, yoga promotes mindfulness, which can help athletes stay focused during competitions. Aim to practice yoga 2-3 times a week to experience its full benefits.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="col-md-12">
+        <div class="blog-post">
+          <div class="meta">Anna | June 20, 2023</div>
+          <h2><i class="fas fa-tint"></i> Hydration and Performance</h2>
+          <p>Did you know dehydration can reduce performance by up to 30%? Learn how to stay hydrated for optimal results.</p>
+          <details>
+            <summary>Read Post</summary>
+            <p>Hydration is critical for peak performance. Aim to drink water consistently throughout the day and increase your intake during workouts. Electrolyte-rich drinks can also help maintain balance during intense exercise. Signs of dehydration include fatigue, dizziness, and dark urine. To stay hydrated, carry a water bottle with you and set reminders to drink water regularly. Proper hydration not only improves physical performance but also enhances mental clarity and focus.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonials-section">
+      <h2 class="text-center mb-4" style="font-family: 'Lilita One', sans-serif; color: #333333;">What People Are Saying</h2>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="testimonial">
+            <img src="images/opinions/profile.jpeg" alt="John D.">
+            <div class="content">
+              <div class="meta">Adam El Ouafi . | Fitness Enthusiast</div>
+              <p>"This blog has been a game-changer for me! The tips on sleep and nutrition helped me recover faster and stay consistent with my workouts."</p>
+              <details>
+                <summary>View Before & After</summary>
+                <div class="before-after">
+                  <div class="image-container">
+                    <div class="image-item">
+                      <h3>Before</h3>
+                      <img src="images/opinions/before.jpeg" alt="John Before">
+                    </div>
+                    <div class="image-item">
+                      <h3>After</h3>
+                      <img src="images/opinions/after.jpeg" alt="John After">
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="testimonial">
+            <img src="images/opinions/profile_R.jpg" alt="Mark T.">
+            <div class="content">
+              <div class="meta">Mark T. | Yoga Practitioner</div>
+              <p>"I love the article on yoga for athletes. It’s so well-written and informative. I’ve already incorporated some of the poses into my routine!"</p>
+              <details>
+                <summary>View Before & After</summary>
+                <div class="before-after">
+                  <div class="image-container">
+                    <div class="image-item">
+                      <h3>Before</h3>
+                      <img src="images/opinions/R - Copie.jpg" alt="Mark Before">
+                    </div>
+                    <div class="image-item">
+                      <h3>After</h3>
+                      <img src="images/opinions/R.jpg" alt="Mark After">
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <div class="testimonial">
+            <img src="images/opinions/profile_r2.png" alt="Alex R.">
+            <div class="content">
+              <div class="meta">Alex R. | Beginner Gym-Goer</div>
+              <p>"The strength-building exercises are perfect for someone like me who’s just starting out. I feel stronger and more confident already!"</p>
+              <details>
+                <summary>View Before & After</summary>
+                <div class="before-after">
+                  <div class="image-container">
+                    <div class="image-item">
+                      <h3>Before</h3>
+                      <img src="images/opinions/R2 - Copie.png" alt="Alex Before">
+                    </div>
+                    <div class="image-item">
+                      <h3>After</h3>
+                      <img src="images/opinions/R2.png" alt="Alex After">
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>
+          <img src="images/logo.png" alt="">
+          <h1 class="fit">FitPro</h1>
+      </div>
+      <div class="nav-footer">
+          <a href="">Home</a>
+          <a href="">About Us</a>
+          <a href="">Shop</a>
+          <a href="">FAQ</a>
+          <a href="">Contact Us</a>
+          <a href="">Blog</a>
+      </div>
+      <div>
+          <a href=""><i class="fa-brands fa-facebook"></i></a>
+          <a href=""><i class="fa-brands fa-instagram"></i></a>
+          <a href=""><i class="fa-brands fa-tiktok"></i></a>
+          <a href=""><i class="fa-brands fa-youtube"></i></a>
+      </div>
+      <div>
+          Copyright ©2025 All rights reserved
+      </div>
+  </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

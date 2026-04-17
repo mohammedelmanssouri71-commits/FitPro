@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Macondo&family=Parkinsans:wght@300..800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <link rel="icon" href="images/logo.png">
+    <style>
+body{
+    color: white;
+    font-family: "Parkinsans", serif;
+}
+.input button a{
+    text-decoration: none;
+    text-align: center;
+    color: rgb(255, 249, 249);
+}
+.box {
+    width: fit-content;
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.847);
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #171d20da;
+    margin: 50px auto;
+}
+.video{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1; 
+}
+.right{
+display: flex;
+justify-content: end;
+
+}
+.done{
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+    <video class="video" autoplay loop muted playsinline>
+        <source src="videos/bg_video.mp4" type="video/mp4">
+    </video>
+    <div class="box">
+        <div class="buy">
+            <div class="alert alert-success alert-dismissible fade show mt-3">
+                Congratulations your account has been created with <strong>Success</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            <h2>Discover your health status</h2>
+            <p>To provide you with a personalized program tailored to your needs, we offer you a quick test on your health status. It will only take 2 minutes!</p>         
+            <form>
+                <div class="mb-3">
+                    <label for="age" class="form-label">What is your age?</label>
+                    <input type="number" class="form-control" id="age" name="age" min="1" placeholder="Enter your age" required>
+                </div>
+                <div class="mb-3">
+                    <label for="age" class="form-label">What is your height (in cm)?</label>
+                    <input type="number" class="form-control" id="age" name="age" min="120" placeholder="Enter your height" required>
+                </div>
+                <div class="mb-3">
+                    <label for="poids" class="form-label">What is your weight (in kg)?</label>
+                    <input type="number" class="form-control" id="poids" name="poids" min="30" placeholder="Enter your weight" required>
+                </div>
+                <div class="mb-3">
+                <label for="customRange3" class="form-label">How would you rate your physical activity level?</label>
+                <div class="range-description">
+                    <table width="100%">
+                        <tr>
+                            <td>
+                                <p>Not active at all</p>
+                            </td>
+                            <td>
+                                <p class="right">Very active</p>
+                            </td>
+                        </tr>
+                    </table>  
+                </div> 
+                <input type="range" class="form-range" id="customRange1" min="0" max="6" step="1" value="3">
+                </div>
+                <div class="mb-3">
+                    <label for="customRange3" class="form-label">How often do you practice sports?</label>
+                    <div class="range-description">
+                        <table width="100%">
+                            <tr>
+                                <td>
+                                    <p>Never</p>
+                                </td>
+                                <td>
+                                    <p class="right">Every day</p>
+                                </td>
+                            </tr>
+                        </table>  
+                    </div> 
+                    <input type="range" class="form-range" id="customRange1" min="0" max="6" step="1" value="3">
+                    </div>
+                    <div class="mb-3">
+                        <label for="customRange3" class="form-label">How would you describe your eating habits?</label>
+                        <div class="range-description">
+                            <table width="100%">
+                                <tr>
+                                    <td>
+                                        <p>Very unbalanced</p>
+                                    </td>
+                                    <td>
+                                        <p class="right">Very well balanced</p>
+                                    </td>
+                                </tr>
+                            </table>  
+                        </div> 
+                        <input type="range" class="form-range" id="customRange1" min="0" max="6" step="1" value="3">
+                    </div>
+                    <div class="mb-3">
+                        <label for="customRange3" class="form-label">How many hours do you sleep on average per night?</label>
+                        <div class="range-description">
+                            <table width="100%">
+                                <tr>
+                                    <td>
+                                        <p>Less than 5 hours</p>
+                                    </td>
+                                    <td>
+                                        <p class="right">More than 8 hours</p>
+                                    </td>
+                                </tr>
+                            </table>  
+                        </div> 
+                        <input type="range" class="form-range" id="customRange1" min="0" max="6" step="1" value="3">
+                    </div>
+                    <div class="mb-3">
+                        <label for="customRange3" class="form-label">Do you experience frequent pain or discomfort?</label>
+                        <div class="range-description">
+                            <table width="100%">
+                                <tr>
+                                    <td>
+                                        <p>Yes, frequently</p>
+                                    </td>
+                                    <td>
+                                        <p class="right">
+                                            Not at all</p>
+                                    </td>
+                                </tr>
+                            </table>  
+                        </div> 
+                        <input type="range" class="form-range" id="customRange1" min="0" max="6" step="1" value="3">
+                    </div> 
+                    <div class="mx-3 mt-3">
+                        <button type="submit"class="btn btn-primary"><a href="post_test.html" class="done">Done</a></button>
+                        <button type="reset"class="btn btn-primary mx-3">Reset</button>
+                    </div>  
+        </div>
+    </div>
+</body>
+</html>

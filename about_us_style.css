@@ -1,0 +1,343 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: "Parkinsans", serif;
+    background-color: rgb(0, 0, 0);
+    color: white;
+}
+:root{
+    --main-color: #FFA447;
+    --secondary-color: #B7E5B4;
+}
+.landing-section{
+    height: 80vh;
+    position: relative;
+    background-image: url(images/fitness.jpg);
+    background-position: top;
+    background-size: cover;
+}
+span.d-none{
+    font-family: "Macondo", serif;
+    font-size: 40px;
+}
+.landing-section > nav{
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+}
+.nav-bg{
+    background-color: rgba(0, 0, 0, .7);
+    position: relative;
+    z-index: 2;
+}
+a.nav-link{
+    color: white;
+    position: relative;
+    margin-right: 50px;
+}
+a.nav-link:hover{
+    color: orange;
+}
+a:focus{
+    color: var(--main-color);
+}
+.focus-style:focus{
+    box-shadow: 1px 1px 10px 2px white;
+    border: unset;
+}
+.logo{
+    width: 70px;
+}
+button.navbar-toggler{
+    box-shadow: unset;
+    border-color: white;
+}
+a.nav-brand{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+.landing-section > div{
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--main-color);
+
+}
+.landing-section > div > h1{
+    font-size: 70px;
+    text-align: center;
+    animation: blink-1 0.6s both;
+}
+@keyframes blink-1 {
+    0%,
+    50%,
+    100% {
+        opacity: 1;
+    }
+    25%,
+    75% {
+        opacity: 0;
+    }
+}
+.landing-section > div > h1 > span{
+    color: white;
+    position: relative; 
+}
+.landing-section > div > h1 > span::after{
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    background-color: var(--main-color);
+    height: 4px;
+    width: 100%;
+    border-radius: 2px;
+}
+p.h2{
+    text-align: center;
+    position: relative;
+    width: 300px;
+    margin: 50px auto;
+    padding: 10px;
+    transition: color 1s;
+}
+p.h2::before, p.h2::after{
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    transition: height .5s, background-color .5s, width .5s .5s;
+    z-index: -1;
+} 
+p.h2::before{
+    top: 0;
+    right: 0;
+    border-top: 2px solid var(--main-color);
+    border-right: 2px solid var(--main-color);
+}
+p.h2::after{
+    left: 0;
+    bottom: 0;
+    border-left: 2px solid var(--main-color);
+    border-bottom: 2px solid var(--main-color);
+}
+p.h2:hover::before, p.h2:hover::after{
+    background-color: var(--main-color);
+    height: 100%;
+    width: 50%;
+}
+p.h2:hover{
+    color: white;
+}
+.about-fitpro > div img:not(.key-section img){
+    width: 100%;
+    box-shadow: 5px 5px var(--main-color);
+    transition: box-shadow 1s;
+}
+.about-fitpro > div img:not(.key-section img):hover{
+    box-shadow: 0px 0px 10px 2px var(--main-color);
+}
+.key-section > div{
+    position: relative;
+    padding: 20px;
+}
+.key-section > div::after{
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, .5);
+    transform: scale(0);
+    transition: transform .5s;
+    z-index: -1;
+}
+.key-section > div:hover:after{
+    transform: scale(1);
+}
+.about-fitpro .row > div:first-child > p{
+    text-indent: 50px;
+    text-align: justify;
+}
+.about-fitpro .row > div:first-child::first-letter{
+    color: var(--main-color);
+}
+div.progress-bar{
+    background-color: var(--main-color);
+}
+.values div.row{
+    background-image: url(images/bg_values.jpg);
+    background-position: bottom;
+    background-attachment: fixed;
+    background-size: cover;
+}
+.clients > div img{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 5px solid black;
+    position: absolute;
+    top: -35px;
+    left: 10px;
+}
+.clients > div:first-of-type > div > div{
+    background-color: rgba(255, 69, 0, 0.5);
+    padding: 20px;
+    position: relative;
+    border-left: 5px solid black;
+    border-radius: 20px;
+    transition: .7s;
+}
+.clients > div:first-of-type > div > div:hover{
+    background-color: rgba(255, 69, 0, 1);
+}
+.clients > div:nth-of-type(2) video{
+    width: 100%;
+    object-position: center;
+    object-fit: cover;
+    /* box-shadow: 0px 0px 5px 1px white; */
+    /* border: 5px dashed orangered; */
+}
+.clients > div:nth-of-type(2) img{
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    left: 20px;
+    top: 10px;
+    border: unset;
+}
+.team .trainer{
+    height: 400px;
+    background-position: top;
+    background-size: cover;
+    border-radius: 10px;
+    position: relative;
+}
+.trainer1{
+    background-image: url(images/trainer1.jpg);
+}
+.trainer2{
+    background-image: url(images/trainer2.jpg);
+}
+.trainer3{
+    background-image: url(images/trainer3.jpg);
+}
+.trainer4{
+    background-image: url(images/trainer4.jpg);
+}
+.team .trainer > div:last-child{
+    position: absolute;
+    top: 400px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 69, 0, .7);
+    width: 220px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    transition: all 1s;
+    padding: 5px;
+}
+.team .trainer:hover > div:last-child{
+    top: 350px;
+}
+.team .trainer::before{
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, .5);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: all 1s;
+}
+.team .social-media{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    transition: dispaly .7s 1s;
+}
+.team .social-media a{
+    border-radius: 50%;
+    line-height: 30px;
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--main-color);
+    color: white;
+    transition: all .7s;
+}
+.team .social-media a:hover{
+    background-color: var(--main-color);
+}
+.team .trainer:hover::before{
+    transform: scaleX(1);
+}
+.team .trainer:hover .social-media{
+    display: block;
+}
+div.progress-bar{
+    animation: progress-scale 1s;
+    transform-origin: 0 50%;
+}
+@keyframes progress-scale {
+    0%{
+        transform: scaleX(0);
+    }
+    100%{
+        transform: scaleX(1);
+    }
+}
+footer{
+    border-top: 1px solid grey;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+    padding: 50px 0;
+    margin-top: 100px;
+}
+footer > div:nth-child(3) a{
+    color: var(--main-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid var(--main-color);
+    display: inline-block;
+    font-size: 25px;
+    line-height: 50px;
+    transition: all .5s;
+}
+footer > div:nth-child(3) a:hover{
+    background-color: var(--main-color);
+    color: white;
+}
+p.h1{
+    font-family: "Macondo", serif;
+}
+.nav-footer a{
+    text-decoration: none;
+    display: inline-block;
+    margin: 0 20px;
+    color: grey;
+}
+.nav-footer a:hover{
+    color: var(--main-color);
+}
+footer img{
+    width: 70px;
+    height: 70px;
+}
